@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Super Marked Aquedemin — Dinámico</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f0; --accent:#ff6b35; --accent-2:#ffd166; --card:#ffffff; --muted:#6b6b6b;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Poppins',sans-serif;margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#222}
+  header{background:linear-gradient(90deg,var(--accent),#ff9366);color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 6px 18px rgba(255,107,53,0.12)}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:48px;height:48px;border-radius:10px;background:white;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  h1{margin:0;font-size:1.2rem;letter-spacing:0.6px}
+  nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:12px;font-weight:600}
+  .container{max-width:1100px;margin:28px auto;padding:0 18px}
+  .hero{display:flex;gap:20px;align-items:center;background:linear-gradient(90deg,rgba(255,107,53,0.08),rgba(255,209,102,0.05));padding:28px;border-radius:14px;box-shadow:0 6px 20px rgba(17,24,39,0.04)}
+  .hero-left{flex:1}
+  .hero h2{margin:0;font-size:1.8rem;color:var(--accent);}
+  .hero p{color:var(--muted);margin-top:8px}
+  .cta{margin-top:14px}
+  .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,53,0.18);transition:transform .18s ease}
+  .btn:hover{transform:translateY(-3px)}
+  .carousel{width:360px;background:linear-gradient(180deg,#fff,#fff7f2);padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(17,24,39,0.06);text-align:center}
+  .carousel img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .section-title{display:flex;justify-content:space-between;align-items:end;margin:18px 0}
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(17,24,39,0.05);transition:transform .18s ease,box-shadow .18s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(17,24,39,0.08)}
+  .prod-img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .prod-info{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .price{font-weight:800;color:var(--accent)}
+  .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:linear-gradient(90deg,var(--accent-2),#fff3db);padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px}
+  /* carrito */
+  .cart-btn{position:fixed;right:22px;bottom:22px;background:var(--accent);color:white;border:none;padding:14px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(255,107,53,0.25);font-weight:800;cursor:pointer;z-index:20}
+  .cart-panel{position:fixed;right:22px;bottom:86px;width:360px;max-height:70vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 18px 40px rgba(17,24,39,0.12);padding:12px;z-index:20}
+  .cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid #f3f3f3}
+  .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+  .qty{display:flex;gap:6px;align-items:center}
+  .icon-btn{background:#f3f3f3;border:none;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px dashed #eee;font-weight:800}
+  footer{margin-top:28px;padding:22px;text-align:center;color:var(--muted)}
+  /* responsive */
+  @media(max-width:880px){.hero{flex-direction:column}.carousel{width:100%} .cart-panel{right:10px;left:10px;width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">SM</div>
+    <div><h1>Super Marked <span style="font-weight:900">Aquedemin</span></h1><div style="font-size:12px;color:#fff8; margin-top:4px">Canasta básica • Entrega rápida • Ofertas semanales</div></div>
+  </div>
+  <nav><a href="#productos">Productos</a><a href="#ofertas">Ofertas</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<main class="container">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-left">
+      <h2 id="hero-title">Tu tienda online de confianza — ¡Canasta básica al alcance!</h2>
+      <p>Precios en <strong>MXN</strong>. Compra fácil, carrito funcional y entrega rápida. Explora las ofertas semanales</p>
+      <div class="cta"><button class="btn" onclick="scrollToSection('productos')">Ir a productos</button></div>
+    </div>
+    <div class="carousel" aria-hidden="false">
+      <img id="offer-img" src="https://images.unsplash.com/photo-1604908177228-6e1b3b338ce8?auto=format&fit=crop&w=800&q=60" alt="Oferta">
+      <div id="offer-title" style="font-weight:800;margin-top:8px">Combo Frutal — 20% OFF</div>
+      <div style="color:var(--muted);font-size:13px">Promoción válida esta semana</div>
+    </div>
+  </section>
+
+  <section id="ofertas" style="margin-top:22px">
+    <div class="section-title"><h3>Ofertas destacadas</h3><div style="color:var(--muted)">Actualizado: 26/oct/2025</div></div>
+    <div class="products" id="offers-grid"></div>
+  </section>
+
+  <section id="productos" style="margin-top:22px">
+    <div class="section-title"><h3>Productos — Canasta básica</h3><div style="color:var(--muted)">Precios en MXN</div></div>
+    <div class="products" id="product-grid"></div>
+  </section>
+
+  <section id="contacto" style="margin-top:22px;margin-bottom:40px">
+    <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(17,24,39,0.04)">
+      <h3>Contacto y entrega</h3>
+      <p style="color:var(--muted)">Dirección: Av. Ficticia 123 • Tel: (55) 5555‑5555 • Email: hola@aquedemin.example</p>
+    </div>
+  </section>
+</main>
+
+<button class="cart-btn" id="open-cart">🛒 Ver carrito (<span id="cart-count">0</span>)</button>
+<div id="cart-panel" class="cart-panel" style="display:none" aria-hidden="true">
+  <h4 style="margin:6px 0">Carrito</h4>
+  <div id="cart-items"></div>
+  <div class="total"><div>Total</div><div id="cart-total">$0.00</div></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="checkout-btn">Finalizar compra</button><button class="btn" style="background:#ccc;color:#222" id="clear-cart">Vaciar</button></div>
+</div>
+
+<footer>© 2025 Super Marked Aquedemin — Demo funcional (pagos no reales)</footer>
+
+<script>
+// Productos (canasta básica) - imágenes de muestra, precios en MXN
+const products = [
+  {id:1,name:'Arroz blanco 1 kg',price:39.00,img:'https://images.unsplash.com/photo-1514512364185-2f4f1f7a7a22?auto=format&fit=crop&w=800&q=60',tag:'Canasta básica'},
+  {id:2,name:'Frijol negro 1 kg',price:48.00,img:'https://images.unsplash.com/photo-1592928303017-1b0e3b6b0c66?auto=format&fit=crop&w=800&q=60',tag:'Proteína'},
+  {id:3,name:'Aceite comestible 900 ml',price:65.00,img:'https://images.unsplash.com/photo-1586201375761-83865001e6d5?auto=format&fit=crop&w=800&q=60',tag:'Cocina'},
+  {id:4,name:'Azúcar 1 kg',price:25.00,img:'https://images.unsplash.com/photo-1598866534705-3f5f9c7a9f6b?auto=format&fit=crop&w=800&q=60',tag:'Canasta básica'},
+  {id:5,name:'Leche 1 L',price:24.50,img:'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=800&q=60',tag:'Lácteos'},
+  {id:6,name:'Huevo M (12)',price:42.00,img:'https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=800&q=60',tag:'Lácteos'},
+  {id:7,name:'Pan bolillo 6 piezas',price:30.00,img:'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=60',tag:'Panadería'},
+  {id:8,name:'Café molido 250 g',price:69.00,img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60',tag:'Bebidas'}
+];
+
+const offers = [
+  {id:101,name:'Combo Desayuno',price:99.00,old:125.00,img:'https://images.unsplash.com/photo-1604908177228-6e1b3b338ce8?auto=format&fit=crop&w=800&q=60',desc:'Leche 1L + Pan + Café 250g - Ahorra MXN 26'},
+  {id:102,name:'Fruta fresca (3 kg)',price:129.00,old:169.00,img:'https://images.unsplash.com/photo-1547516508-3b3a7e3a3c36?auto=format&fit=crop&w=800&q=60',desc:'Manzana, plátano y naranja'}
+];
+
+// Render
+const productGrid = document.getElementById('product-grid');
+const offersGrid = document.getElementById('offers-grid');
+const cartPanel = document.getElementById('cart-panel');
+const cartCount = document.getElementById('cart-count');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+let cart = {};
+
+// Utilities
+function formatMXN(n){ return n.toLocaleString('es-MX',{style:'currency',currency:'MXN'}); }
+function createCard(p){ 
+  const div = document.createElement('div'); div.className='card';
+  div.innerHTML = `<img class="prod-img" src="${p.img}" alt="${p.name}"><div style="margin-top:8px"><strong>${p.name}</strong><div class="prod-info"><div class="price">${formatMXN(p.price)}</div><button class="btn" onclick="addToCart(${p.id})">Agregar</button></div><div class="tags"><div class="tag">${p.tag}</div></div></div>`;
+  return div;
+}
+function createOfferCard(o){
+  const div = document.createElement('div'); div.className='card';
+  div.innerHTML = `<img class="prod-img" src="${o.img}" alt="${o.name}"><div style="margin-top:8px"><strong>${o.name}</strong><div style="color:var(--muted);font-size:13px">${o.desc}</div><div class="prod-info"><div style="text-decoration:line-through;color:#bbb">${formatMXN(o.old)}</div><div class="price">${formatMXN(o.price)}</div><button class="btn" onclick="addOfferToCart(${o.id})">Agregar</button></div></div>`;
+  return div;
+}
+
+products.forEach(p=>productGrid.appendChild(createCard(p)));
+offers.forEach(o=>offersGrid.appendChild(createOfferCard(o)));
+
+// Cart functions
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  cart[id] = cart[id] || {qty:0,...p};
+  cart[id].qty++;
+  updateCartUI();
+  animateAdd();
+}
+function addOfferToCart(id){
+  const o = offers.find(x=>x.id===id);
+  if(!o) return;
+  // treat offers as products with negative id
+  const key = 'o'+id;
+  cart[key] = cart[key] || {qty:0,id:key,name:o.name,price:o.price,img:o.img};
+  cart[key].qty++;
+  updateCartUI();
+  animateAdd();
+}
+function updateCartUI(){
+  cartItemsEl.innerHTML='';
+  let total = 0; let count=0;
+  Object.keys(cart).forEach(k=>{
+    const it = cart[k]; total += it.price*it.qty; count += it.qty;
+    const div = document.createElement('div'); div.className='cart-item';
+    div.innerHTML = `<img src="${it.img}" alt="${it.name}"><div style="flex:1"><div style="font-weight:700">${it.name}</div><div style="color:var(--muted);font-size:13px">${formatMXN(it.price)} x ${it.qty} = <strong>${formatMXN(it.price*it.qty)}</strong></div></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><div class="qty"><button class="icon-btn" onclick="changeQty('${k}',-1)">-</button><div style="padding:6px 8px;border-radius:6px;background:#f7f7f7">${it.qty}</div><button class="icon-btn" onclick="changeQty('${k}',1)">+</button></div><button class="icon-btn" style="background:#ffecec" onclick="removeItem('${k}')">Eliminar</button></div>`;
+    cartItemsEl.appendChild(div);
+  });
+  cartCount.textContent = count;
+  cartTotalEl.textContent = formatMXN(total);
+}
+function changeQty(key,delta){
+  if(!cart[key]) return;
+  cart[key].qty += delta;
+  if(cart[key].qty <= 0) delete cart[key];
+  updateCartUI();
+}
+function removeItem(key){
+  delete cart[key];
+  updateCartUI();
+}
+document.getElementById('open-cart').addEventListener('click',()=>{
+  const visible = cartPanel.style.display !== 'none';
+  cartPanel.style.display = visible ? 'none' : 'block';
+  cartPanel.setAttribute('aria-hidden', visible);
+});
+document.getElementById('clear-cart').addEventListener('click',()=>{ cart = {}; updateCartUI(); });
+document.getElementById('checkout-btn').addEventListener('click',()=>{
+  if(Object.keys(cart).length===0){ alert('Tu carrito está vacío. Agrega productos.'); return; }
+  // Demo finalize
+  const items = Object.values(cart).map(i=>`${i.name} x${i.qty}`).join('\\n');
+  alert('Compra de demostración\\n\\n' + items + '\\n\\nTotal: ' + cartTotalEl.textContent + '\\n\\nGracias por comprar en Super Marked Aquedemin (pago demo).');
+  // after demo, clear cart
+  cart = {}; updateCartUI(); cartPanel.style.display='none';
+});
+
+// small animation for adding
+function animateAdd(){
+  const btn = document.querySelector('.cart-btn');
+  btn.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:350});
+}
+
+// Simple offers carousel auto-change
+const offerImgs = [
+  {img:'https://images.unsplash.com/photo-1604908177228-6e1b3b338ce8?auto=format&fit=crop&w=800&q=60',title:'Combo Desayuno — Ahorra MXN 26'},
+  {img:'https://images.unsplash.com/photo-1547516508-3b3a7e3a3c36?auto=format&fit=crop&w=800&q=60',title:'Fruta fresca (3 kg) — $129'},
+  {img:'https://images.unsplash.com/photo-1598866534705-3f5f9c7a9f6b?auto=format&fit=crop&w=800&q=60',title:'15% en productos ecológicos'}
+];
+let oi=0;
+setInterval(()=>{
+  oi = (oi+1) % offerImgs.length;
+  document.getElementById('offer-img').src = offerImgs[oi].img;
+  document.getElementById('offer-title').textContent = offerImgs[oi].title;
+},3600);
+
+// helper
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// initial render
+updateCartUI();
+</script>
+</body>
+</html>
